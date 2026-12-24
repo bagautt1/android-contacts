@@ -134,10 +134,7 @@ fun ContactsScreen(
     if (showFilterBottomSheet) {
         MessengersBottomSheet(
             selectedApps = viewModel.selectedMessagingApps,
-            onAppsSelected = { apps ->
-                viewModel.updateSelectedMessagingApps(apps)
-                showFilterBottomSheet = false
-            },
+            onAppsSelected = viewModel::updateSelectedMessagingApps,
             onDismiss = { showFilterBottomSheet = false }
         )
     }
@@ -145,10 +142,7 @@ fun ContactsScreen(
     if (showCountryCodeBottomSheet) {
         CountryCodeBottomSheet(
             selectedCodes = viewModel.selectedCountryCodes,
-            onCodesSelected = { codes ->
-                viewModel.updateSelectedCountryCodes(codes)
-                showCountryCodeBottomSheet = false
-            },
+            onCodesSelected = viewModel::updateSelectedCountryCodes,
             onDismiss = { showCountryCodeBottomSheet = false }
         )
     }
